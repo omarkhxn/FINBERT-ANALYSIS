@@ -19,26 +19,28 @@ The approach is adaptable to different financial domains and scales well.
 
 ---
 
-## Key Features
+## What I built
 
-- Fine-tuning of pre-trained transformers (BERT, [RoBERTa / FinBERT / others]) for financial event extraction
-- Detection of both explicit and implicit event mentions
-- Adaptation to financial domain jargon
-- Attention-based interpretability analysis
-- Comparison against a rule-based or traditional baseline: [specify]
+The dissertation sets out an event extraction approach. The analysis I ran (chapter 4 of `Dissertation 1.0.docx`) is a sentiment version of it:
 
----
+1. **Data:** two public Kaggle datasets: CNBC financial news articles, and S&P 500 daily prices (trimmed to 2007 to 2020).
+2. **Cleaning:** dropped the 32 articles with no description, joined title and description, lower-cased the text, removed URLs and symbols, and shortened very long descriptions to 250 tokens with GPT-3.5 Turbo.
+3. **Labels:** labelled each article positive, negative or neutral with GPT-3.5 Turbo, then spot-checked the labels.
+4. **Fine-tuning:** fine-tuned FinBERT (a BERT model pre-trained on financial text) on the labelled articles. Split: about 81% training, 10% test, 9% validation, keeping the label mix in each split.
+5. **Market link:** predicted a sentiment for every article, matched articles to S&P 500 trading days, and measured the cumulative abnormal return (CAR) around positive and negative news.
 
-## Methodology
+## Results
 
-1. **Pre-training:** Start from a model pre-trained on a large text corpus.
-2. **Data preparation:** Collect, clean, and annotate financial news with event labels.
-3. **Fine-tuning:** Adapt the model to financial language using labeled event data.
-4. **Event extraction:** Identify and classify event mentions: 
-5. **Evaluation:** Measure precision, recall, and F1 against the baseline(s).
-6. **Interpretability:** Visualize attention to see which text contributes most to predictions.
+- Validation accuracy: about 75.5%. Test accuracy: about 75%.
+- Average CAR around positive news: about 0.40%. Around negative news: about 0.16%. The differences were not statistically significant, so the analysis does not show that news sentiment moves the S&P 500.
 
+## Limitations
 
+- The labels came from GPT-3.5 Turbo, not from people, so the model learned to copy those labels.
+- No rule-based or classic machine learning baseline was run, so there is no comparison against simpler methods.
+- The dataset is small for this task, and the market test found no significant effect.
 
+## Files
 
-
+- `Dissertation 1.0.docx`: the full dissertation.
+- `FinBERT-master/`: notebooks for cleaning, preprocessing, fine-tuning and the S&P 500 analysis, plus the cleaned data in `archive/`.
