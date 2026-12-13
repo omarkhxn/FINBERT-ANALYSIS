@@ -1,4 +1,6 @@
 # Transformer-Based Event Extraction from Financial News Articles
+
+> **In plain words:** For my dissertation I trained an AI model (FinBERT) to read financial news and tag it positive, negative or neutral. It was right about 75% of the time. I then checked whether the news moved the S&P 500, and found no significant effect.
 ---
 ## Abstract
 In the modern era of information abundance, financial news plays a pivotal role in shaping investment decisions and market trends. 
